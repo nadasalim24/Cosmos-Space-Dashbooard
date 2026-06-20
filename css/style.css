@@ -1,0 +1,145 @@
+::-webkit-scrollbar {
+  display: none;
+}
+a, button, .nav-link {
+  cursor: pointer;
+}
+
+body {
+    background-color: #0b1120;
+    color: #ffffff;
+}
+.card-background {
+    background-color: #1e293b; 
+    border: 1px solid #334155; 
+}
+.sidebar-mobile {
+  z-index: 50;
+  transform: translate(-100%);
+}
+@media(min-width: 1024px) {
+  .sidebar-mobile {
+    transform: translate(0);
+  }
+}
+.sidebar-mobile.sidebar-open {
+  transform: translate(0) !important;
+}
+
+.sidebar-overlay {
+  z-index: 45;
+  background-color: #00000080;
+  transition: opacity .3s;
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #1e293b;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  display: block;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.date-input-wrapper {
+  cursor: pointer;
+  background-color: #1e293b80;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  min-width: 150px;
+  padding: 8px 12px 8px 36px;
+  transition: all .2s;
+  display: inline-block;
+  position: relative;
+}
+@media(min-width: 768px) {
+  .date-input-wrapper {
+    min-width: 180px;
+    padding: 8px 16px 8px 44px;
+  }
+}
+.date-input-wrapper:hover {
+  background-color: #1e293bb3;
+  border-color: #475569;
+}
+.date-input-wrapper:has(.custom-date-input:focus) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #3b82f61a;
+}
+.date-input-wrapper:before {
+  content: "";
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 1;
+  font-family: "Font Awesome 6 Free";
+  font-size: 12px;
+  font-weight: 400;
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+@media(min-width: 768px) {
+  .date-input-wrapper:before {
+    font-size: 14px;
+    left: 16px;
+  }
+}
+
+.custom-date-input {
+  opacity: 0;
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.date-input-wrapper:after {
+  content: attr(data-date);
+  color: #fff;
+  white-space: nowrap;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+}
+@media(min-width: 768px) {
+  .date-input-wrapper:after {
+    font-size: 14px;
+  }
+}
+.custom-date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) hue-rotate(180deg) brightness(1.5);
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+    color: white;
+}
